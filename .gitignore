@@ -1,0 +1,99 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# AI models
+/models/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.gguf
+*.bin
+*.ckpt
+*.pkl
+*.joblib
+
+# Runtime files
+/cache/
+/datasets/
+/uploads/
+/outputs/
+/logs/
+/backups/
+frontend_backup_*/
+*.log
+
+# Security
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+credentials*.json
+secrets*.json
+*.db
+*.sqlite
+*.sqlite3
+
+# Personal files
+*.pdf
+*.docx
+*.xlsx
+*.mp4
+*.mov
+*.wav
+*.mp3
+
+# System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Coverage
+.coverage
+htmlcov/
+coverage/
+
+# Source code backups
+*.bak
+*.bak_*
+*.before_*
+*.tiny_backup
+*.backup
+*.old
+*.orig
+*.tmp
+
+# Additional private files
+*.token
+*.secret
+*.crt
+*.p12
+*.csv
+*.parquet
+*.zip
+*.7z
+*.tar.gz
+
+# Local AI caches
+.huggingface/
+.torch/
+.ollama/
+
+
+# Local personal media test
+/tests/test_whisper_small.py
