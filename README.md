@@ -81,6 +81,9 @@ flowchart TD
 
 - Unified multimodal AI workspace
 - Rule-based intelligent task orchestration
+- Workspace-aware routing
+- Password-protected demo access
+- Rate limiting and upload protection
 - CPU-compatible local inference
 - Interactive model evaluation dashboards
 - Neural network training visualizations
@@ -134,6 +137,9 @@ After installing compatible Python dependencies and
 provisioning the required local models:
 
 ```powershell
+$env:DEMO_USERNAME = "cognivex"
+$secure = Read-Host "Enter password (minimum 16 characters)" -AsSecureString
+$env:DEMO_PASSWORD = [System.Net.NetworkCredential]::new("", $secure).Password
 python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8090
 ```
 
@@ -145,7 +151,30 @@ npm install
 npm run dev
 ```
 
+### Production Build
+
+```powershell
+cd frontend
+npm install
+npm run build
+cd ..
+```
+
+Start the authenticated backend to serve the compiled frontend.
+
+### Temporary HTTPS Demo
+
+```powershell
+cloudflared tunnel --url http://127.0.0.1:8090
+```
+
+The host computer, backend, model services and tunnel must remain running.
+Never publicly share the demo password.
+Quick Tunnel URLs may change. This is not permanent cloud hosting.
+
 ### Application URLs
+
+- Integrated dashboard: http://127.0.0.1:8090
 
 - Dashboard: http://localhost:5173
 - Backend: http://127.0.0.1:8090
@@ -186,8 +215,11 @@ Model downloads may require internet access during setup.
 - AI Chat currently supports single-turn generation.
 - Scanned documents may require OCR preprocessing.
 - AI-generated responses require independent verification.
-- Fresh-environment installation and cloud deployment
-  are pending final verification.
+- Fresh-environment installation is not independently verified.
+- Permanent cloud hosting is pending.
+- ML and DL use built-in demonstration datasets.
+- Custom NLP classification labels require API input.
+- Demo security is not a comprehensive security audit.
 
 ## Project Status
 
