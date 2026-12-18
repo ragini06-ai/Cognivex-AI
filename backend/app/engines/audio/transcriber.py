@@ -32,7 +32,7 @@ def get_model():
             download_root=str(
                 ROOT / "models" / "whisper"
             ),
-            local_files_only=True
+            local_files_only=os.getenv("AI_LOCAL_FILES_ONLY", "true").lower() == "true"
         )
 
     return MODEL

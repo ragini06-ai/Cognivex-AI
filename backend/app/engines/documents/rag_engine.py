@@ -28,7 +28,7 @@ def get_embedding_model():
         cache_folder=str(
             ROOT / "cache" / "huggingface" / "hub"
         ),
-        local_files_only=True
+        local_files_only=os.getenv("AI_LOCAL_FILES_ONLY", "true").lower() == "true"
     )
 
 
@@ -239,7 +239,7 @@ ANSWER:
     started = time.perf_counter()
 
     response = requests.post(
-        "http://127.0.0.1:11434/api/generate",
+        os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/") + "/api/generate",
         json={
             "model": model_name,
             "prompt": prompt,

@@ -117,9 +117,21 @@ def route_task(prompt, filename=None):
             "Text classification requested"
         )
 
-    if contains("train a neural network",
-                "train deep learning",
-                "train cnn"):
+    if contains(
+        "train a neural network",
+        "train neural network",
+        "train deep learning",
+        "train a deep learning model",
+        "train deep learning model",
+        "train cnn",
+        "train a cnn",
+        "run cnn training",
+        "run deep learning experiment",
+        "run a deep learning experiment",
+        "train a convolutional neural network",
+        "run neural network training",
+        "train a handwritten digit classifier"
+    ):
         return result(
             "deep_learning", "training",
             "/api/dl/train",
@@ -156,3 +168,64 @@ def route_task(prompt, filename=None):
         "/api/chat",
         "General intelligence request"
     )
+
+
+def route_workspace(prompt, filename=None, workspace="Overview"):
+
+    if workspace == "Overview":
+        return route_task(prompt, filename)
+
+    engines = {
+        "AI Chat": ("llm", "chat", "/api/chat"),
+        "ML Lab": ("machine_learning", "experiment", "/api/ml/demo"),
+        "Deep Learning": ("deep_learning", "training", "/api/dl/train")
+    }
+
+    if workspace in engines:
+        if filename:
+            raise ValueError("This workspace does not accept attachments")
+
+        engine, task, endpoint = engines[workspace]
+
+        return {
+            "engine": engine,
+            "task": task,
+            "endpoint": endpoint,
+            "reason": "Selected workspace: " + workspace,
+            "requires_confirmation": engine in (
+                "machine_learning", "deep_learning"
+            ),
+            "routing_method": "workspace"
+        }
+
+    expected = {
+        "Vision AI": ("vision", IMAGE_TYPES),
+        "Audio AI": ("audio", AUDIO_TYPES),
+        "Documents": ("documents", DOCUMENT_TYPES)
+    }
+
+    if workspace in expected:
+        engine, extensions = expected[workspace]
+
+        if Path(filename or "").suffix.lower() not in extensions:
+            raise ValueError("Upload a supported file for " + workspace)
+
+        routing = route_task(prompt, filename)
+        routing["routing_method"] = "workspace"
+        return routing
+
+    if workspace == "NLP Studio":
+        if filename:
+            raise ValueError("Enter text directly in NLP Studio")
+
+        routing = route_task(prompt)
+
+        if routing["engine"] != "nlp":
+            raise ValueError(
+                "Specify sentiment, emotion, named entities or text classification"
+            )
+
+        routing["routing_method"] = "workspace"
+        return routing
+
+    raise ValueError("Unknown workspace")

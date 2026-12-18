@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from pathlib import Path
@@ -15,10 +16,10 @@ app = FastAPI(
 
 ROOT = Path(__file__).resolve().parents[2]
 START_TIME = time.time()
-OLLAMA_URL = "http://127.0.0.1:11434"
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 
 
-@app.get("/")
+@app.get("/api/info")
 def home():
     return {
         "name": "Cognivex AI",
@@ -489,7 +490,7 @@ async def document_ask(
 # COGNIVEX UNIFIED INTELLIGENCE API
 # ==========================================
 
-from .engines.orchestration.router import route_task
+from .engines.orchestration.router import route_task, route_workspace
 from starlette.concurrency import run_in_threadpool
 import json
 
@@ -503,6 +504,7 @@ async def intelligence_execute(
     language: Literal["auto", "en", "hi"] = Form("auto"),
     labels: str = Form(""),
     confirmed: bool = Form(False),
+    workspace: str = Form("Overview"),
     epochs: int = Form(10)
 ):
 
@@ -513,9 +515,10 @@ async def intelligence_execute(
 
     try:
 
-        routing = route_task(
+        routing = route_workspace(
             prompt,
-            file.filename if file else None
+            file.filename if file else None,
+            workspace
         )
 
         engine = routing["engine"]
@@ -665,3 +668,26 @@ async def intelligence_execute(
     finally:
         if file is not None:
             await file.close()
+
+
+# PRODUCTION_FRONTEND_START
+
+from fastapi.staticfiles import StaticFiles
+
+FRONTEND_DIST = ROOT / "frontend" / "dist"
+
+if FRONTEND_DIST.is_dir():
+    app.mount(
+        "/",
+        StaticFiles(
+            directory=str(FRONTEND_DIST),
+            html=True
+        ),
+        name="frontend"
+    )
+
+# PRODUCTION_FRONTEND_END
+
+
+from .core.demo_security import DemoSecurityMiddleware
+app.add_middleware(DemoSecurityMiddleware)

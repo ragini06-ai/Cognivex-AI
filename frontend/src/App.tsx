@@ -73,6 +73,7 @@ function App() {
     try {
       const body = new FormData()
       body.append('prompt', prompt)
+      body.append('workspace', active)
       body.append('model', model)
       body.append('language', language)
       body.append('confirmed', String(confirmed))
@@ -169,7 +170,7 @@ function App() {
 
         <section className="metrics">
           <div className="metric"><Cpu/><small>PROCESSING</small><strong>Local CPU</strong></div>
-          <div className="metric"><Network/><small>AI ENGINES</small><strong>06</strong></div>
+          <div className="metric"><Network/><small>AI ENGINES</small><strong>07</strong></div>
           <div className="metric"><ShieldCheck/><small>INFRASTRUCTURE</small><strong>Local-first</strong></div>
           <div className="metric"><Zap/><small>API STATUS</small><strong>{online ? 'Active' : 'Offline'}</strong></div>
         </section>
